@@ -3,8 +3,14 @@ import React from 'react'
 
 const Main = () => {
   return (
-    <div>
+    <div className='px-[5%] py-12 overflow-x-clip '>
       <Uploader/>
+      
+      <table>
+        <thead>
+          
+        </thead>
+      </table>
     </div>
   )
 }
