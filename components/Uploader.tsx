@@ -1,42 +1,13 @@
-"use client"
-import { useCallback, useState } from "react";
-import { useDropzone } from "react-dropzone";
-import * as XLSX from "xlsx";
+"use client";
 
+interface UploaderProps {
+  file: File | null;
+  getRootProps: any;
+  getInputProps: any;
+  isDragActive: boolean;
+}
 
-const Uploader = () => {
-  const [file, setFile] = useState<File | null>(null);
-   const [data, setData] = useState<any[]>([]);
-
-  const onDrop = useCallback(async(acceptedFiles: File[]) => {
-    // Only one file allowed
-    const uploadedFile = acceptedFiles[0];
-    setFile(uploadedFile);
-    console.log(file,"testFile")
-
-    if(!file) return;
-    
-    const buffer = await file.arrayBuffer();
-    const workbook = XLSX.read(buffer, { type: "array" });
-
-     // Take the first sheet
-    const sheetName = workbook.SheetNames[0];
-    const worksheet = workbook.Sheets[sheetName];
-
-    const jsonData = XLSX.utils.sheet_to_json(worksheet);
-    setData(jsonData);
-    console.log(data,"testfileBuffer")
-  }, []);
-
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    onDrop,
-    accept: {
-      "text/csv": [".csv"],
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
-      "application/vnd.ms-excel": [".xls"],
-    },
-    multiple: false,
-  });
+const Uploader = ({ file, getRootProps, getInputProps, isDragActive }: UploaderProps) => {
 
   return (
     <div
@@ -58,13 +29,6 @@ const Uploader = () => {
       )}
     </div>
   );
-}
+};
 
-export default Uploader
-
-
-
-
-
-
-
+export default Uploader;
