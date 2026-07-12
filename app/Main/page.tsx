@@ -11,7 +11,8 @@ const Main = () => {
   const { file, data, getRootProps, getInputProps, isDragActive } =
     useUploader();
 
-  const { loading, handleImport } = useImport();
+  const { loading, handleImport, imports, fetchLoad, fetchImports } =
+    useImport();
 
   // console.log(process.env.NEXT_PUBLIC_BACKEND_URL, "UR:");
 
@@ -30,7 +31,11 @@ const Main = () => {
             Import CSV/Excel
           </Button>
         </div>
-        <CommonTable data={data} />
+        <CommonTable
+          data={imports}
+          loading={fetchLoad}
+          emptyMessage="No CSV files imported yet."
+        />
       </div>
 
       <UploadModal

@@ -1,11 +1,13 @@
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
+import { Skeleton } from "primereact/skeleton";
 
 interface CommonTableProps {
   data: any[];
   emptyMessage?: string;
   emptyIcon?: React.ReactNode;
   minRows?: number;
+  loading?: boolean;
 }
 
 const CommonTable = ({
@@ -13,7 +15,38 @@ const CommonTable = ({
   emptyMessage = "No data available",
   emptyIcon,
   minRows = 5,
+  loading = false,
 }: CommonTableProps) => {
+  if (loading) {
+    return (
+      <div className="w-full overflow-hidden rounded-xl border border-gray-200 shadow-md bg-white">
+        <table className="w-full">
+          <thead>
+            <tr className="border-b">
+              {Array.from({ length: 7 }).map((_, index) => (
+                <th key={index} className="px-6 py-4">
+                  <Skeleton height="20px" />
+                </th>
+              ))}
+            </tr>
+          </thead>
+
+          <tbody>
+            {Array.from({ length: 8 }).map((_, row) => (
+              <tr key={row} className="border-b">
+                {Array.from({ length: 7 }).map((_, col) => (
+                  <td key={col} className="px-6 py-5">
+                    <Skeleton height="18px" />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
   const hasData = data && data.length > 0;
 
   // Get columns from data
