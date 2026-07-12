@@ -20,14 +20,14 @@ const Main = () => {
   return (
     <div className="px-[5%] py-12 overflow-x-clip flex flex-col gap-6">
       <div className="flex flex-col gap-4">
-        <div className="flex flex-row gap-4 justify-between">
+        <div className="flex flex-row gap-4 items-center justify-between">
           <h2 className="text-[20px] font-bold ">All CRM Details</h2>
           <Button
             autoFocus
             onClick={() => setVisible(true)}
             className={`mt-5 rounded-lg bg-blue-600 px-6 py-3 text-white disabled:opacity-50 flex items-center gap-2 ${!file || loading ? "cursor-not-allowed" : "cursor-pointer"}`}
           >
-            Import
+            Import CSV/Excel
           </Button>
         </div>
         <CommonTable data={data} />

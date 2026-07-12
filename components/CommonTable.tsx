@@ -8,14 +8,14 @@ interface CommonTableProps {
   minRows?: number;
 }
 
-const CommonTable = ({ 
-  data, 
-  emptyMessage = "No data available", 
+const CommonTable = ({
+  data,
+  emptyMessage = "No data available",
   emptyIcon,
-  minRows = 5 
+  minRows = 5,
 }: CommonTableProps) => {
   const hasData = data && data.length > 0;
-  
+
   // Get columns from data
   const columns = hasData ? Object.keys(data[0]) : [];
 
@@ -24,12 +24,12 @@ const CommonTable = ({
     return (
       <div className="flex flex-col items-center justify-center py-20 px-4 w-full h-full">
         {emptyIcon && (
-          <div className="mb-4 text-gray-300 text-7xl">
-            {emptyIcon}
-          </div>
+          <div className="mb-4 text-gray-300 text-7xl">{emptyIcon}</div>
         )}
         <p className="text-gray-500 text-lg font-semibold">{emptyMessage}</p>
-        <p className="text-gray-400 text-sm mt-2">Try adjusting your filters or search</p>
+        <p className="text-gray-400 text-sm mt-2">
+          Try adjusting your filters or search
+        </p>
       </div>
     );
   };
@@ -46,7 +46,7 @@ const CommonTable = ({
         responsiveLayout="scroll"
         className="w-full text-left border-collapse"
         emptyMessage={emptyTemplate}
-        style={{ minHeight: hasData ? 'auto' : '400px' }}
+        style={{ minHeight: hasData ? "auto" : "400px" }}
         rowClassName={() =>
           "hover:bg-gray-50/70 transition-colors duration-150"
         }
@@ -54,20 +54,24 @@ const CommonTable = ({
           paginator: {
             root: {
               className: `flex items-center justify-center p-4 gap-4 bg-gray-50 border-t border-gray-100 gap-2 text-sm text-gray-600 ${
-                !hasData ? 'hidden' : ''
+                !hasData ? "hidden" : ""
               }`,
             },
             prevPageButton: {
-              className: "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
+              className:
+                "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
             },
             nextPageButton: {
-              className: "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
+              className:
+                "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
             },
             firstPageButton: {
-              className: "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
+              className:
+                "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
             },
             lastPageButton: {
-              className: "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
+              className:
+                "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
             },
             pages: { className: "flex gap-1 gap-4" },
             pageButton: ({ context }: any) => ({
