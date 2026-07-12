@@ -32,7 +32,7 @@ const UploadModal = ({
         onClick={(e) => {
           e.stopPropagation();
           if (file) {
-            handleImport(file);
+            handleImport(file,setVisible);
           }
         }}
         disabled={loading || !file}
