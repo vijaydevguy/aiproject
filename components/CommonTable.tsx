@@ -3,75 +3,104 @@ import { Column } from "primereact/column";
 
 interface CommonTableProps {
   data: any[];
+  emptyMessage?: string;
+  emptyIcon?: React.ReactNode;
+  minRows?: number;
 }
 
-const CommonTable = ({ data }: CommonTableProps) => {
-  if (!data || data.length === 0) return null;
+const CommonTable = ({ 
+  data, 
+  emptyMessage = "No data available", 
+  emptyIcon,
+  minRows = 5 
+}: CommonTableProps) => {
+  const hasData = data && data.length > 0;
+  
+  // Get columns from data
+  const columns = hasData ? Object.keys(data[0]) : [];
 
-  const columns = Object.keys(data[0]);
+  // Custom empty template - centered in table
+  const emptyTemplate = () => {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 px-4 w-full h-full">
+        {emptyIcon && (
+          <div className="mb-4 text-gray-300 text-7xl">
+            {emptyIcon}
+          </div>
+        )}
+        <p className="text-gray-500 text-lg font-semibold">{emptyMessage}</p>
+        <p className="text-gray-400 text-sm mt-2">Try adjusting your filters or search</p>
+      </div>
+    );
+  };
 
   return (
-    // 1. The outer wrapper handles the border radius, shadow, and clip boundaries
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 shadow-md bg-white">
       <DataTable
-        value={data}
-        paginator
+        value={data || []}
+        paginator={hasData && (data?.length || 0) > 10}
         rows={10}
         rowsPerPageOptions={[10, 20, 50, 100, 200]}
         scrollable
         scrollHeight="400px"
         responsiveLayout="scroll"
         className="w-full text-left border-collapse"
-        // 2. Row hover background color effect
+        emptyMessage={emptyTemplate}
+        style={{ minHeight: hasData ? 'auto' : '400px' }}
         rowClassName={() =>
           "hover:bg-gray-50/70 transition-colors duration-150"
         }
-        // 3. Complete Tailwind layout mapping for the bottom Paginator block
         pt={{
           paginator: {
             root: {
-              className:
-                "flex items-center justify-center p-4 bg-gray-50 border-t border-gray-100 gap-2 text-sm text-gray-600",
+              className: `flex items-center justify-center p-4 gap-4 bg-gray-50 border-t border-gray-100 gap-2 text-sm text-gray-600 ${
+                !hasData ? 'hidden' : ''
+              }`,
             },
             prevPageButton: {
-              className:
-                "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
+              className: "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
             },
             nextPageButton: {
-              className:
-                "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
+              className: "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
             },
             firstPageButton: {
-              className:
-                "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
+              className: "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
             },
             lastPageButton: {
-              className:
-                "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
+              className: "p-2 rounded-lg hover:bg-gray-200 text-gray-700 transition",
             },
-            pages: { className: "flex gap-1" },
+            pages: { className: "flex gap-1 gap-4" },
             pageButton: ({ context }: any) => ({
               className: `px-3 py-1.5 rounded-md text-sm font-medium transition ${
                 context.active
-                  ? "bg-blue-600 text-white shadow-md ring-1 ring-blue-700 scale-105"
-                  : "text-blue-700 hover:bg-blue-200 border border-transparent"
+                  ? "bg-blue-600 text-blue-600 !p-2 shadow-md ring-1 ring-blue-700 scale-105"
+                  : "text-blue-700 hover:bg-blue-200 border border-transparent !p-2"
               }`,
             }),
           },
         }}
       >
-        {columns.map((col) => (
+        {hasData ? (
+          columns.map((col) => (
+            <Column
+              key={col}
+              field={col}
+              header={col}
+              sortable
+              headerClassName="bg-gray-50 text-gray-700 font-semibold px-6 py-4 border-b border-gray-200 sticky top-0 z-10 whitespace-nowrap"
+              className="px-6 py-5 border-b border-gray-200 text-gray-600 align-top leading-relaxed min-w-[250px]"
+            />
+          ))
+        ) : (
+          // Just one column to show empty state
           <Column
-            key={col}
-            field={col}
-            header={col}
-            sortable
-            // Headings design with sticky support
-            headerClassName="bg-gray-50 text-gray-700 font-semibold px-6 py-4 border-b border-gray-200 sticky top-0 z-10 whitespace-nowrap"
-            // Row cell spacious layouts
-            className="px-6 py-5 border-b border-gray-200 text-gray-600 align-top leading-relaxed min-w-[250px]"
+            field="empty"
+            header=""
+            body={emptyTemplate}
+            className="px-6 py-5 border-b border-gray-200"
+            headerClassName="bg-gray-50 text-gray-700 font-semibold px-6 py-4 border-b border-gray-200 sticky top-0 z-10"
           />
-        ))}
+        )}
       </DataTable>
     </div>
   );
