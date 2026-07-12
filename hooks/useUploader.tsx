@@ -25,11 +25,18 @@ const useUploader = () => {
     onDrop,
     accept: {
       "text/csv": [".csv"],
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+        ".xlsx",
+      ],
       "application/vnd.ms-excel": [".xls"],
     },
     multiple: false,
   });
+
+  const clearFile = () => {
+    setFile(null);
+    setData([]);
+  };
 
   return {
     file,
@@ -37,6 +44,7 @@ const useUploader = () => {
     getRootProps,
     getInputProps,
     isDragActive,
+    clearFile,
   };
 };
 
