@@ -3,11 +3,12 @@ import useUploader from "@/hooks/useUploader";
 import Uploader from "@/components/Uploader";
 import CommonTable from "@/components/CommonTable";
 import useImport from "@/hooks/useImport";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import UploadModal from "@/components/UploadModal";
 import ViewLeadsModal from "@/components/ViewLeadsModal";
 import { Button } from "primereact/button";
 import { getLeadsByImport } from "@/services/importService";
+import { useTheme } from "@/context/ThemeContext";
 
 const Main = () => {
   const { file, data, getRootProps, getInputProps, isDragActive } =
@@ -19,6 +20,9 @@ const Main = () => {
   const [visible, setVisible] = useState(false);
   const [viewModalVisible, setViewModalVisible] = useState(false);
   const [selectedImport, setSelectedImport] = useState<any>(null);
+
+  const { theme, toggleTheme } = useTheme();
+
 
   // Eye icon — open leads modal
   const handleView = (row: any) => {
@@ -62,17 +66,26 @@ const Main = () => {
   
 
   return (
-    <div className="px-[5%] py-12 overflow-x-clip flex flex-col gap-6">
+    <div className="px-[5%] py-12 overflow-x-clip flex flex-col gap-6 bg-gray-50 dark:bg-gray-950 min-h-screen text-gray-900 dark:text-gray-100 transition-colors duration-200">
       <div className="flex flex-col gap-4">
         <div className="flex flex-row gap-4 items-center justify-between">
-          <h2 className="text-[20px] font-bold ">All CRM Details</h2>
-          <Button
-            autoFocus
-            onClick={() => setVisible(true)}
-            className={`mt-5 rounded-lg bg-blue-600 px-6 py-3 text-white disabled:opacity-50 flex items-center gap-2 ${!file || loading ? "cursor-not-allowed" : "cursor-pointer"}`}
-          >
-            Import CSV/Excel
-          </Button>
+          <h2 className="text-[20px] font-bold text-gray-800 dark:text-gray-100">All CRM Details</h2>
+          <div className="flex items-center gap-4">
+            <button
+              onClick={toggleTheme}
+              className="p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 shadow-sm"
+              title="Toggle Theme"
+            >
+              <i className={`pi ${theme === 'dark' ? 'pi-sun' : 'pi-moon'} text-lg`} />
+            </button>
+            <Button
+              autoFocus
+              onClick={() => setVisible(true)}
+              className={`rounded-lg bg-blue-600 px-6 py-3 text-white disabled:opacity-50 flex items-center gap-2 ${!file || loading ? "cursor-not-allowed" : "cursor-pointer"}`}
+            >
+              Import CSV/Excel
+            </Button>
+          </div>
         </div>
         
         <CommonTable
@@ -81,6 +94,7 @@ const Main = () => {
           emptyMessage="No CSV files imported yet."
           onView={handleView}
           onDownload={handleDownload}
+          canAction={(row) => row.importedRows > 0}
         />
       </div>
 
