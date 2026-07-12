@@ -9,6 +9,12 @@ export const getImports = async () => {
   return data;
 };
 
+export const getLeadsByImport = async (importId: string) => {
+  const { data } = await axios.get(`${API_URL}/${importId}/leads`);
+
+  return data;
+};
+
 export const importFile = async (file: File) => {
   const formData = new FormData();
 
@@ -22,3 +28,4 @@ export const importFile = async (file: File) => {
 
   return response.data;
 };
+
